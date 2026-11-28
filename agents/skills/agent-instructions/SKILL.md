@@ -136,6 +136,7 @@ Before writing, audit every line against this skill and rewrite anything non-con
 - Build & Validate: commands match CI and the language instruction files' validation order, with
   the database-snapshot workflow only when applicable.
 - Key Conventions: 3–8 imperative, one-to-two-line bullets. Tone and style follow `<ToneAndStyle>`.
+- Maintenance: include the required self-maintenance directive from `<OutputSpec>`.
 - Facts: re-verify stale claims against the code (versions, paths, packages that no longer exist).
 </AlignmentPass>
 
@@ -176,6 +177,13 @@ an agent should know before making changes. Examples:
 Bullet list of 3–8 hard rules or patterns the agent must follow.
 Focus on things that are easy to get wrong and costly to fix.
 </KeyConventions>
+
+<Maintenance>
+Keep this file accurate and useful as the repository evolves. When changes or
+conversations establish confirmed, durable repository-wide facts or conventions,
+update this file and remove stale guidance. Follow the agreed change scope and
+approval workflow.
+</Maintenance>
 ```
 </RequiredSections>
 
