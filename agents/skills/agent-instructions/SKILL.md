@@ -110,6 +110,10 @@ Check for existing AI context files. Other AI tools often have their own context
 
 For each file found: extract facts about purpose, tech stack, conventions, build steps, and architecture. Prefer information from these files over your own inference — they were written by someone who knows the repo.
 
+When updating or converting, identify maintenance and update guidance in `AGENTS.md` and the
+converted sources. Consolidate equivalent guidance into the required repository `<UpdateProtocol>`,
+preserving distinct applicable rules without duplication.
+
 Where sources conflict: **stop and surface each conflict to the user before writing**. Present the differing values, which files they came from, and ask the user which one is correct. Do not resolve conflicts by assumption.
 </ExistingAIContext>
 
@@ -136,7 +140,8 @@ Before writing, audit every line against this skill and rewrite anything non-con
 - Build & Validate: commands match CI and the language instruction files' validation order, with
   the database-snapshot workflow only when applicable.
 - Key Conventions: 3–8 imperative, one-to-two-line bullets. Tone and style follow `<ToneAndStyle>`.
-- Maintenance: include the required self-maintenance directive from `<OutputSpec>`.
+- Update Protocol: include the required directive from `<OutputSpec>` and consolidate equivalent
+  maintenance and update guidance from existing `AGENTS.md` and converted sources into it.
 - Facts: re-verify stale claims against the code (versions, paths, packages that no longer exist).
 </AlignmentPass>
 
@@ -178,12 +183,12 @@ Bullet list of 3–8 hard rules or patterns the agent must follow.
 Focus on things that are easy to get wrong and costly to fix.
 </KeyConventions>
 
-<Maintenance>
-Keep this file accurate and useful as the repository evolves. When changes or
-conversations establish confirmed, durable repository-wide facts or conventions,
-update this file and remove stale guidance. Follow the agreed change scope and
-approval workflow.
-</Maintenance>
+<UpdateProtocol>
+When changes or conversations suggest durable repository-wide facts or conventions, propose the
+exact addition, update, or removal. Classify proposed conventions as hard rules or guidelines.
+Wait for explicit approval before editing this file, and remove stale guidance only within the
+approved scope.
+</UpdateProtocol>
 ```
 </RequiredSections>
 
