@@ -1,6 +1,6 @@
 ---
 name: create-skill
-description: 'Create new Agent Skills for GitHub Copilot CLI and Claude Code from prompts or by duplicating this template. Use when asked to "create a skill", "make a new skill", "scaffold a skill", or when building specialized AI capabilities with bundled resources. Generates SKILL.md files with proper frontmatter, directory structure, and optional scripts/references/assets folders.'
+description: 'Create new Agent Skills for GitHub Copilot CLI and Claude Code, or audit a selected skill against current instructions and supported capabilities. Use when asked to "create a skill", "make a new skill", "scaffold a skill", "audit this skill contract", or "check this skill against my current instructions". Generates SKILL.md files with proper frontmatter, directory structure, and optional resources; proposes scoped contract fixes before editing.'
 ---
 
 # Create Skill
@@ -12,6 +12,7 @@ A meta-skill for creating new Agent Skills. Use this skill when you need to scaf
 - User wants to add a specialized capability to their agent setup (GitHub Copilot CLI or Claude Code)
 - User needs help structuring a skill with bundled resources
 - User wants to duplicate this template as a starting point
+- User asks to audit a selected skill's contract or check it against current instructions
 </TriggerPhrases>
 
 <Prerequisites>
@@ -28,6 +29,32 @@ details from existing skills and do not interview the user about them.
 Use the full `document-interview` workflow only if the requested skill itself produces a
 stakeholder-defined policy, standard, playbook, or other durable organizational document.
 </ClarifyingTheSkillContract>
+
+<ContractAudit>
+Before creating, updating, or reviewing a selected skill, compare its triggers, inputs,
+outputs, execution boundaries, and integrations with applicable instructions and the
+current agent's supported capabilities.
+
+- Separate research/planning from approved mutations. Do not treat a skill invocation
+  or a written plan as execution approval, or add redundant approval gates.
+- Preserve runtime model/effort defaults unless an explicit supported override applies;
+  do not claim prompt text changes settings or prescribe unsupported tool/model names.
+- For repo-changing skills, define the initial-state/freshness policy, owned paths,
+  validation and cleanup policy, and safe interruption/resume behavior before execution.
+- Identify intentional permission/publication/validation exceptions explicitly.
+  Distinguish normal code approval, explicitly scoped mechanical fleet publication,
+  private-draft review surfaces, and separate promotion. Surface conflicts for confirmation
+  rather than silently discarding the exception or extending it to another workflow.
+- Match the current agent's tool capabilities without hardcoding another agent's tool.
+  Mark unsupported or unverified capabilities as limitations, not promises.
+- Keep the audit scoped to the selected skill. Preserve imported formatting and avoid
+  rewriting unrelated skills or global instructions. Recognize established sibling skills
+  and scoped repository-instruction maintenance rather than duplicating their responsibilities.
+
+Report conflicts as proposed required or conditional changes with exact text.
+Follow the existing update protocol before writing disputed contract changes.
+For an audit-only request, return findings without scaffolding, editing, or installing a skill.
+</ContractAudit>
 
 <Workflow>
 <Step0>
@@ -283,6 +310,8 @@ $PRIVATE_DOTFILES/agents/work_skills/my-skill/  ← committed to private dotfile
 - [ ] Body content is under 150 lines
 - [ ] Bundled assets are under 5MB each
 - [ ] `<UpdateProtocol>` section is present
+- [ ] Contract audit covers applicable instructions, supported tools, scoped exceptions, and ownership
+- [ ] Representative trigger/output scenarios preserve boundaries and expose unmet or blocked criteria
 </ValidationChecklist>
 
 <UpdateProtocolTemplate>
