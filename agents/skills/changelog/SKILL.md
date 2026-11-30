@@ -33,6 +33,14 @@ Use these categories — only include categories that have entries:
 | `SECURITY` | Security-related fixes or improvements |
 </OutputFormat>
 
+<SelectionCriteria>
+- Curate notable changes that help the project's users and maintainers understand what changed; do not turn commit history into a changelog or create an entry for every commit.
+- Include material changes to behavior, public APIs, compatibility or supported versions, security, and contributor workflows that affect release readers.
+- Make breaking changes, deprecations, removals, and security fixes or improvements clear. Do not label a change as security-related without evidence of its security impact.
+- Omit routine implementation details, tests, refactors, formatting, documentation, CI, dependency, or tooling changes unless they materially affect users or maintainers.
+- Combine related commits that produce one notable outcome; describe the outcome and its impact rather than the implementation steps.
+</SelectionCriteria>
+
 <Workflow>
 <Step1>
 Determine the commit range. Ask the user for the range if not provided. Common forms:
@@ -55,14 +63,14 @@ Cross-reference with session context. If the current session involved making cod
 </Step3>
 
 <Step4>
-Classify each change. Map commits and session context to the appropriate category. One line per distinct change. Combine closely related commits into a single entry when they represent one logical change.
+Classify each notable change. Map commits and session context to the appropriate category. Write one line per distinct notable change, combining closely related commits that represent one logical change.
 </Step4>
 
 <Step5>
 Write the entries.
 
 - Start each entry with the affected command, flag, function, or component in backticks where applicable
-- Be specific about behavioral impact, not just implementation details
+- Describe the notable impact for users or maintainers, not just implementation details
 - Order entries within each category from most user-visible to least
 </Step5>
 </Workflow>
