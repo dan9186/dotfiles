@@ -175,7 +175,10 @@ Each sub-agent receives:
       --head <branch>
     ```
 11. Report back: repo name, outcome (`pr-opened`, `applied-unstaged`, `no-changes`, `dirty`, or
-    error), actual git state, and PR URL if applicable. Run steps sequentially and stop on the first
+    error), actual git state, and PR URL if applicable. Report batch-owned changes separately as
+    `Yes`, `No`, or `Unknown`, supported by the observed diff or recorded staged/committed paths,
+    including partial failures; use `Unknown` for skipped or unestablished results.
+    Run steps sequentially and stop on the first
     failed operation. If publishing fails midway, report whether changes were staged, committed,
     or pushed; do not continue to subsequent steps.
 </Step2>
@@ -183,28 +186,10 @@ Each sub-agent receives:
 <Step3>
 **Aggregate and Report**
 
-After all sub-agents complete, print a markdown table of PRs opened, apply-only changes left
-unstaged, dirty skips, and errors (including partial publishing states). Omit no-change repos.
-
-```
-| Repo | Status | PR |
-|------|--------|----|
-| payments | ✅ pr-opened | https://github.com/org/payments/pull/42 |
-| registration | ✅ pr-opened | https://github.com/org/registration/pull/17 |
-| billing | ⚠️ dirty | — |
-```
-
-- `pr-opened` — fixes were applied; PR created.
-- `applied-unstaged` — fixes were applied and left unstaged; publishing was not authorized.
-- `dirty` — repo had uncommitted changes; skipped. Needs manual resolution before re-running.
-- Errors (e.g. branch already existed on remote) show the error reason in the Status column.
-
-If every repo reports no changes, print: "All repos already fixed — nothing to do."
-
-Include summary counts for PRs opened, apply-only changes, dirty skips, errors, and no-change repos.
-The summary always includes the no-changes count for visibility even though those repos are excluded from the table.
-
-If any repos were dirty, list their names explicitly after the table so they can be passed as targeted input to a subsequent skill invocation.
+After all sub-agents complete, reconcile their change evidence, outcomes, partial publication
+states, and verified PR links. Present the summary and complete table specified in
+`<OutputContract>`, including when every repository reports no changes.
+Report actionable failures, dirty-skip names, and partial publication states to the user.
 </Step3>
 </Workflow>
 
@@ -219,9 +204,17 @@ If at any point the user proposes a new convention or behavioral change for this
 </UpdateProtocol>
 
 <OutputContract>
-- Final output is the three-column table (`Repo | Status | PR`) containing `pr-opened`,
-  `applied-unstaged`, `dirty`, and error rows, followed by summary counts and dirty-repo names (if any).
-- Repos with no changes are excluded from the table entirely; they are counted only in the summary line.
-- Do not emit per-repo progress logs in the final response — aggregate only.
-- Errors (e.g. push failed, branch exists) appear in the Status column of the table, not inline during execution.
+Start user-facing result reports with a brief summary of applicable outcome counts.
+Then print one alphabetically sorted table: Repository | Changes? | PR.
+Include every in-scope repo, including unchanged, failed, dirty, and skipped repos.
+Use Yes for evidenced batch-owned changes (even after partial failure), No for
+verified absence of such changes, and Unknown when skipped or not established.
+Link every known, verified batch PR, including manually created, merged, or closed
+PRs; use - when no PR is recorded. Never invent links.
+After the table, identify dirty skips and report actionable failures and partial publication
+states, including the affected repository and actual git state. Keep detailed logs, commands,
+file counts, and dependency diffs in separate evidence artifacts unless requested.
+Keep operation/publication counts distinct from CI or validation; not run is not passing.
+For PR-only follow-ups, reuse the batch's code-change evidence, not metadata changes.
+This format does not replace approval plans or detailed internal operation records.
 </OutputContract>
