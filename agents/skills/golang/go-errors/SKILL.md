@@ -38,17 +38,7 @@ user confirms.
    ```bash
    find . -name '*.go' -not -path '*/vendor/*'
    ```
-3. For each file, scan for violations of each rule extracted in step 1. As of the last review,
-   these included (confirm against the live file, do not assume this list is exhaustive or
-   unchanged):
-   - Naked `return err` with no `fmt.Errorf` wrap
-   - `fmt.Errorf` missing `%w`, or using `%w` anywhere but the end of the format string
-   - Error strings starting with a capital letter
-   - Wrapped context that duplicates what the underlying error already states
-   - System-boundary code (RPC/IPC handlers, storage layer) wrapping with `%w` instead of `%v`
-     or a canonical error type
-   - Repeated ad-hoc error text that should be a shared sentinel error
-   - `if err := ...; err != nil` combined into one statement instead of two lines
+3. For each file, scan for violations of every rule extracted in step 1.
 4. Record every match with file path, line number, and the specific rule violated.
 </ResearchPhase>
 
@@ -67,9 +57,8 @@ Follow the global `<AnalysisWorkflow>` convention exactly:
 <Step2>
 **Apply Confirmed Fixes**
 
-- Edit only the findings the user selected, following the exact rule text from
-  `go.instructions.md` (correct wrap format, lowercase message, `%w` at the end, no duplicated
-  context, `%v` at boundaries, sentinel reuse, split-line assignment).
+- Edit only the findings the user selected, following the current `<ErrorHandling>` rule text
+  from `go.instructions.md`.
 - If addressing items non-sequentially across multiple rounds, **reprint the full findings list**
   after each round with resolved items marked `✓` (not removed), per the global convention. Do not
   batch unrelated fixes into one round unless the user asked for "all".
