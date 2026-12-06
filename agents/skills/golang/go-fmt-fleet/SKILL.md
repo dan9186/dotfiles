@@ -31,7 +31,9 @@ results. Leave changes unstaged unless publishing is explicitly authorized for t
 - **Same publishing branch everywhere** — use one branch name in every publishing repo. If it
   already exists locally or remotely, report an error rather than reusing it or force-pushing.
 - **No build/test/lint** — this is a formatting pass only. Do not run `go build`, `go test`, or any linter.
-- **Cheap and autonomous** — sub-agents use the smallest fast model (Copilot: `gpt-5.4-mini` at effort `low`; Claude: `haiku`), run in background mode, and are capped at 10 concurrent. No redundant policy approval is needed; runtime permissions still apply. This is a scripted mechanical task; do not use a heavier model or effort level.
+- **Autonomous execution** — use runtime sub-agent model and effort defaults unless the user
+  explicitly requests a supported override. Run sub-agents in background mode, capped at 10
+  concurrent. No redundant policy approval is needed; runtime permissions still apply.
 </Constraints>
 
 <Workflow>
@@ -77,10 +79,7 @@ Publishing additionally requires the explicit choice in Step1. Approval covers o
 operations in the selected mode, not later batches. Preserve runtime permission checks; approval
 does not disable permission prompts or require broader permissions.
 
-Sub-agents run in
-**background mode** (no redundant policy approval; runtime permissions still apply) with the smallest fast model
-(Copilot: `gpt-5.4-mini` at reasoning effort `low`; Claude: `haiku`) — this is a mechanical shell
-task requiring no reasoning depth.
+Sub-agents run in **background mode** using the model and effort policy in `<Constraints>`.
 
 Each sub-agent receives:
 

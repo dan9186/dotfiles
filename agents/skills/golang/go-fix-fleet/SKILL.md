@@ -32,7 +32,9 @@ results. Leave changes unstaged unless publishing is explicitly authorized for t
   already exists locally or remotely, report an error rather than reusing it or force-pushing.
 - **No build/test/lint** — this is a fix pass only. Do not run `go build`, `go test`, or any linter.
 - **Does not format** — `go fix` rewrites deprecated API usages but does not run `go fmt`. If formatting is also desired, run the `go-fmt-fleet` skill separately.
-- **Cheap and autonomous** — sub-agents use the smallest fast model (Copilot: `gpt-5.4-mini` at effort `low`; Claude: `haiku`), run in background mode, and are capped at 10 concurrent. No redundant policy approval is needed; runtime permissions still apply. This is a scripted mechanical task; do not use a heavier model or effort level.
+- **Autonomous execution** — use runtime sub-agent model and effort defaults unless the user
+  explicitly requests a supported override. Run sub-agents in background mode, capped at 10
+  concurrent. No redundant policy approval is needed; runtime permissions still apply.
 </Constraints>
 
 <Workflow>
@@ -95,9 +97,7 @@ Do not require broader shell permissions or a permission-mode change to run this
 Launch one autonomous sub-agent per repo, capped at
 **10 concurrent**. Continue
 launching successive batches until every approved repository has completed or been skipped.
-Sub-agents run in **background mode** with the smallest fast model (Copilot: `gpt-5.4-mini` at
-reasoning effort `low`; Claude: `haiku`) — this is a mechanical shell task requiring no reasoning
-depth.
+Sub-agents run in **background mode** using the model and effort policy in `<Constraints>`.
 
 Agents must still obey all safety boundaries:
 - Stop immediately on a dirty working tree.

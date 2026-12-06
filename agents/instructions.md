@@ -309,4 +309,10 @@ Any shell command outside this list will require explicit approval at runtime.
 If a new global convention is proposed during work, do not silently absorb it. Show the exact text
 to add, classify it as a hard rule or guideline, wait for explicit confirmation, then update this
 file and remind the user to commit from `~/dotfiles`.
+
+**Guideline:** When working with instructions or skills, flag a relevant rule that appears obsolete,
+redundant, or inconsistent. Cite the evidence and uncertainty, consider both agents and variable
+Auto-selected models, and propose the exact change without assuming newer models make a safeguard
+unnecessary. Follow the applicable update and approval protocols before editing; do not broaden the
+current task or silently change standing preferences.
 </UpdateProtocol>
