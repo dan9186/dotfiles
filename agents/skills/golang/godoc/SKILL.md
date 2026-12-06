@@ -116,5 +116,5 @@ If at any point the user says something like:
 - Phase 2 output (after confirmation): apply edits directly to source files for the selected
   findings, then run `go vet ./...` — vet checks basic doc comment formatting.
 - Report: how many symbols were documented, how many comments were removed as tautological, and any symbols intentionally left without comments (with the reason).
-- Changes are left staged, uncommitted, for the user to review and commit.
+- Changes are left unstaged for the user to review and commit.
 </OutputContract>

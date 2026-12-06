@@ -25,7 +25,7 @@ user confirms.
 - **No blind auto-fix** — this is an audit-then-fix skill, not a fixer. Findings are always
   presented for confirmation before any file is edited, per the global `<AnalysisWorkflow>`
   convention.
-- **No commits** — apply confirmed edits and leave them staged for the user.
+- **No commits** — apply confirmed edits and leave them unstaged for the user.
 - **Identify → resolve → prevent** — after fixing confirmed violations, propose linter config to
   catch regressions going forward. Only touch `.golangci.yml` if the repo already has one; never
   create it (a repo with no lint config yet is out of scope for this proposal).
@@ -129,5 +129,5 @@ categorizes or presents findings:
   followed by the `go fmt`/`go vet`/`go build`/`go test` results.
 - Phase 3 output (if `.golangci.yml` exists): the proposed linter-config diff, or a note that
   nothing changed because the linters are already enabled or no config file exists.
-- Changes are left staged, uncommitted, for the user to review and commit.
+- Changes are left unstaged for the user to review and commit.
 </OutputContract>
