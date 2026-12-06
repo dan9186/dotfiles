@@ -1,0 +1,24 @@
+version: 2
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+
+    ldflags:
+      - -X "{module}/cmd.Version={{ .Version }}"
+      - "-s -w"
+
+    goos:
+      - darwin
+      - windows
+      - linux
+
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+dockers:
+  - goos: linux
+    goarch: amd64
+    image_templates:
+      - "ghcr.io/{org}/{toolname}:latest"
+      - "ghcr.io/{org}/{toolname}:{{ .Version }}"

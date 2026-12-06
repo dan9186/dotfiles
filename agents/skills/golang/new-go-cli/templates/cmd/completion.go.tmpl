@@ -1,0 +1,79 @@
+package cmd
+
+import (
+	"fmt"
+	"io"
+	"os"
+	"strings"
+
+	"github.com/spf13/cobra"
+)
+
+const (
+	defaultShell = "zsh"
+)
+
+var (
+	shell          string
+	ErrUnknownShell = fmt.Errorf("unrecognized shell")
+)
+
+// NewCompletionCmd returns a cobra command that outputs shell completion scripts.
+func NewCompletionCmd(out io.Writer) *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "completion",
+		Short: "Generate completion files for the {toolname} CLI",
+		RunE:  completionRun(out),
+	}
+
+	cmd.Flags().StringVar(&shell, "shell", defaultShell, "shell to generate completions for (bash, zsh, fish, powershell)")
+	cmd.SetOut(out)
+
+	return cmd
+}
+
+func completionRun(out io.Writer) func(*cobra.Command, []string) error {
+	return func(cmd *cobra.Command, args []string) error {
+		var err error
+
+		switch strings.ToLower(shell) {
+		case "bash":
+			err = rootCmd.GenBashCompletion(out)
+		case "fish":
+			err = rootCmd.GenFishCompletion(out, false)
+		case "ps", "powershell", "power_shell":
+			err = rootCmd.GenPowerShellCompletion(out)
+		case "zsh":
+			err = rootCmd.GenZshCompletion(out)
+		default:
+			err = ErrUnknownShell
+		}
+
+		if err != nil {
+			cmd.SilenceUsage = true
+			return fmt.Errorf("completion: %w", err)
+		}
+
+		return nil
+	}
+}
+
+func completionFunc(cmd *cobra.Command, args []string) {
+	var err error
+	switch strings.ToLower(shell) {
+	case "bash":
+		err = rootCmd.GenBashCompletion(os.Stdout)
+	case "fish":
+		err = rootCmd.GenFishCompletion(os.Stdout, false)
+	case "ps", "powershell", "power_shell":
+		err = rootCmd.GenPowerShellCompletion(os.Stdout)
+	case "zsh":
+		err = rootCmd.GenZshCompletion(os.Stdout)
+	default:
+	}
+
+	if err != nil {
+		fmt.Printf("error generating completion output: %v", err.Error())
+		os.Exit(1)
+	}
+}

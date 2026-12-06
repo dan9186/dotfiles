@@ -1,0 +1,38 @@
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"gopkg.in/yaml.v2"
+)
+
+// ParseFromFile reads the config from ~/.{toolname}/config.
+// Returns an empty Config without error if the file does not yet exist.
+func ParseFromFile() (*Config, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return nil, fmt.Errorf("parsing config: %w", err)
+	}
+
+	file := filepath.Join(home, defaultConfigDir, defaultConfigFile)
+
+	data, err := os.ReadFile(file)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return &Config{}, nil
+		}
+
+		return nil, fmt.Errorf("parsing config: %w", err)
+	}
+
+	var c Config
+
+	err = yaml.Unmarshal(data, &c)
+	if err != nil {
+		return nil, fmt.Errorf("parsing config: unmarshalling: %w", err)
+	}
+
+	return &c, nil
+}

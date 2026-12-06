@@ -1,0 +1,53 @@
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"gopkg.in/yaml.v2"
+)
+
+const (
+	defaultConfigDir  = ".{toolname}"
+	defaultConfigFile = "config"
+)
+
+// Config represents the configuration for {toolname}.
+type Config struct {
+	Github GithubConfig `yaml:"github"`
+}
+
+// GithubConfig represents GitHub-specific configuration.
+type GithubConfig struct {
+	Token string `yaml:"token"`
+}
+
+// WriteFile persists the config to ~/.{toolname}/config with mode 0600.
+func (c *Config) WriteFile() error {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return fmt.Errorf("writing config: %w", err)
+	}
+
+	dir := filepath.Join(home, defaultConfigDir)
+
+	err = os.MkdirAll(dir, 0700)
+	if err != nil {
+		return fmt.Errorf("writing config: creating dir: %w", err)
+	}
+
+	data, err := yaml.Marshal(c)
+	if err != nil {
+		return fmt.Errorf("writing config: marshalling: %w", err)
+	}
+
+	file := filepath.Join(dir, defaultConfigFile)
+
+	err = os.WriteFile(file, data, 0600)
+	if err != nil {
+		return fmt.Errorf("writing config: %w", err)
+	}
+
+	return nil
+}

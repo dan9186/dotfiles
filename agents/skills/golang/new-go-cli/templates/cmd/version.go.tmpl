@@ -1,0 +1,43 @@
+package cmd
+
+import (
+	"io"
+
+	"github.com/spf13/cobra"
+)
+
+func init() {
+	// Registered in root.go init() via NewVersionCmd
+}
+
+var (
+	// Version is the current version of {toolname}, injected at build time via
+	// ldflags: -X "{module}/cmd.Version=<version>"
+	// Falls back to "dev-local" when not set.
+	Version string
+)
+
+// NewVersionCmd returns a cobra command that prints the current version.
+func NewVersionCmd(out io.Writer, version string) *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "version",
+		Short: "Display the version",
+		Long:  `Display the version of the {toolname} CLI.`,
+		Run:   versionRun(version),
+	}
+
+	cmd.SetOut(out)
+
+	return cmd
+}
+
+func versionRun(version string) func(*cobra.Command, []string) {
+	return func(cmd *cobra.Command, args []string) {
+		if version == "" {
+			cmd.Printf("{TOOLNAME} version dev-local\n")
+			return
+		}
+
+		cmd.Printf("{TOOLNAME} version %s\n", version)
+	}
+}

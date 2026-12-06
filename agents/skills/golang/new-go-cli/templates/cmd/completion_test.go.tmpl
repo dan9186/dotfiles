@@ -1,0 +1,50 @@
+package cmd
+
+import (
+	"testing"
+
+	"github.com/gomicro/penname"
+	"github.com/stretchr/testify/assert"
+)
+
+func TestCompletionCmd(t *testing.T) {
+	t.Parallel()
+
+	t.Run("generates default zsh completion", func(t *testing.T) {
+		t.Parallel()
+
+		w := penname.New()
+		cmd := NewCompletionCmd(w)
+
+		err := cmd.Execute()
+		assert.NoError(t, err)
+		assert.NotEmpty(t, string(w.Written()))
+	})
+
+	t.Run("generates bash completion when requested", func(t *testing.T) {
+		t.Parallel()
+
+		w := penname.New()
+		cmd := NewCompletionCmd(w)
+
+		err := cmd.Flag("shell").Value.Set("bash")
+		assert.NoError(t, err)
+
+		err = cmd.Execute()
+		assert.NoError(t, err)
+		assert.NotEmpty(t, string(w.Written()))
+	})
+
+	t.Run("returns an error for an unknown shell", func(t *testing.T) {
+		t.Parallel()
+
+		w := penname.New()
+		cmd := NewCompletionCmd(w)
+
+		err := cmd.Flag("shell").Value.Set("nushell")
+		assert.NoError(t, err)
+
+		err = cmd.Execute()
+		assert.ErrorIs(t, err, ErrUnknownShell)
+	})
+}

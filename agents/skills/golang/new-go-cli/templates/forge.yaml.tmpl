@@ -1,0 +1,54 @@
+project:
+  name: {toolname}
+
+steps:
+  build:
+    help: Build the project
+    envs:
+      CGO_ENABLED: 0
+      GOOS: '{{.Os}}'
+    cmd: >
+      go build -ldflags
+      "-X '{module}/cmd.Version=dev-{{.ShortSha}}'"
+      -o {{.Project}} .
+
+  clean:
+    help: Clean up all generated files
+    cmd: go clean
+
+  fmt:
+    help: Run gofmt
+    cmd: go fmt ./...
+
+  install:
+    help: Install the binary
+    envs:
+      CGO_ENABLED: 0
+      GOOS: '{{.Os}}'
+    cmd: >
+      go install -ldflags
+      "-X '{module}/cmd.Version=dev-$(git rev-parse --short HEAD)'"
+
+  lint:
+    help: Run golangci-lint
+    cmd: golangci-lint run
+
+  linters:
+    help: Run all linters
+    steps:
+      - lint
+      - fmt
+      - vet
+
+  test:
+    help: Run all available tests
+    steps:
+      - unit_test
+
+  unit_test:
+    help: Run the unit tests
+    cmd: go test ./...
+
+  vet:
+    help: Run go vet
+    cmd: go vet ./...

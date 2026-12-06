@@ -1,0 +1,23 @@
+package client
+
+import (
+	"fmt"
+
+	"{module}/config"
+)
+
+// Client implements the Clienter interface.
+type Client struct {
+	cfg *config.Config
+}
+
+// New creates a new Client from the provided config.
+func New(c *config.Config) (*Client, error) {
+	if c == nil {
+		return nil, fmt.Errorf("new client: config is required")
+	}
+
+	return &Client{
+		cfg: c,
+	}, nil
+}
