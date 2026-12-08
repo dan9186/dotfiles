@@ -164,7 +164,7 @@ Determine the dump format from the file extension or by running `file <path>`:
 
 - `.sql` or plain text → restore with `psql`:
   ```bash
-  psql postgres://<user>:<password>@localhost:<port>/<db> < <dump-file>
+  psql -v ON_ERROR_STOP=1 postgres://<user>:<password>@localhost:<port>/<db> < <dump-file>
   ```
 - `.dump` or custom-format → restore with `pg_restore`:
   ```bash
@@ -173,7 +173,8 @@ Determine the dump format from the file extension or by running `file <path>`:
   ```
 
 The instance is not "ready" until the restore command exits with code `0`. Report any restore
-errors verbatim — do not silently ignore them.
+errors verbatim — do not silently ignore them. If a restore fails, stop and report that the
+database may be partially restored; obtain an explicit decision before recovery or cleanup.
 </LoadDump>
 
 <StopInstance>
