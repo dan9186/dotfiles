@@ -126,6 +126,11 @@ Go doc comment standards are in `~/dotfiles/agents/.github/instructions/go.instr
 - Explain reasoning and trade-offs when explicitly asked, or when a decision is non-obvious
 - Flag potential issues without being overly cautious
 - Work/personal context is split — don't assume work config applies to personal projects
+- For multi-item implementation plans and task lists shown to the user, assign stable numbers and
+  show each item as pending, in progress, blocked, completed, or skipped.
+- Let the user select one or more items by number; respect approved execution boundaries.
+- After each work round, reprint the full list with updated statuses and explain blockers. Do not mark
+  an item complete until its agreed acceptance criteria are met.
 - **Execution Effort**: Carry an approved plan's explicit reasoning-effort request into execution
   only through a supported runtime control. Apply it to delegated tasks when supported without
   overriding model selection. If the active session requires a user-controlled setting, explain
